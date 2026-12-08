@@ -1,0 +1,8 @@
+{
+  "name": "Deep Analysis",
+  "useElo": false,
+  "elo": 2200,
+  "depth": 18,
+  "movetimeMs": 300,
+  "pollIntervalMs": 800
+}
