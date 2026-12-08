@@ -1,1 +1,8 @@
-
+{
+  "name": "Bullet Fast",
+  "useElo": true,
+  "elo": 1450,
+  "depth": 8,
+  "movetimeMs": 100,
+  "pollIntervalMs": 400
+}
