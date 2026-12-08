@@ -1,0 +1,8 @@
+{
+  "name": "Blitz Balanced",
+  "useElo": true,
+  "elo": 1650,
+  "depth": 12,
+  "movetimeMs": 150,
+  "pollIntervalMs": 600
+}
