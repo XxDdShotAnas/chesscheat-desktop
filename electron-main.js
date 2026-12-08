@@ -11,9 +11,16 @@ let isEngineReady = false;
 let readyCallbacks = [];
 
 function getStockfishPath() {
-  const localExe = path.join(process.cwd(), "stockfish.exe");
-  if (fs.existsSync(localExe)) {
-    return localExe;
+  const candidates = [
+    path.join(process.resourcesPath || "", "stockfish.exe"),
+    path.join(app.getAppPath(), "stockfish.exe"),
+    path.join(process.cwd(), "stockfish.exe")
+  ];
+
+  for (const candidate of candidates) {
+    if (candidate && fs.existsSync(candidate)) {
+      return candidate;
+    }
   }
   return require.resolve("stockfish");
 }
