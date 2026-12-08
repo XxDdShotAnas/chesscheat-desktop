@@ -1,0 +1,15 @@
+{
+  "name": "chesscheat-desktop",
+  "version": "1.0.0",
+  "description": "Standalone Electron desktop app for Lichess with Stockfish control",
+  "main": "electron-main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  },
+  "dependencies": {
+    "stockfish": "latest"
+  }
+}
