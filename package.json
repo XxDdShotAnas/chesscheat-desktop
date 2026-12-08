@@ -1,15 +1,51 @@
 {
   "name": "chesscheat-desktop",
   "version": "1.0.0",
-  "description": "Standalone Electron desktop app for Lichess with Stockfish control",
+  "description": "Standalone Electron desktop app for Lichess with Stockfish UCI control",
   "main": "electron-main.js",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "dist": "electron-builder --win"
   },
   "devDependencies": {
-    "electron": "^33.0.0"
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
   },
   "dependencies": {
     "stockfish": "latest"
+  },
+  "build": {
+    "appId": "com.lichess.chesscheat.desktop",
+    "productName": "ChessCheat Desktop",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron-main.js",
+      "preload.js",
+      "index.html",
+      "renderer.js",
+      "package.json",
+      "instances/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "instances",
+        "to": "instances",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "stockfish.exe",
+        "to": "stockfish.exe"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    }
   }
 }
